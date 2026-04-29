@@ -11,6 +11,10 @@ public abstract class Funcionario extends Pessoa implements AcessoSistema {
 
     //Construtor Funcionário
     public Funcionario (String nome, String cpf, double salario, TipoContrato TipoContrato) {
+       if (salario <0){
+           throw new IllegalArgumentException ("O salário não pode ser negativo!");
+       }
+
      super (nome, cpf);
      this.salario = salario;
      this.TipoContrato = TipoContrato;

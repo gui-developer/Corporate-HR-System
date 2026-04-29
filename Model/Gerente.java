@@ -46,4 +46,9 @@ public class Gerente extends Funcionario implements AcessoSistema, AssinaturaEle
     public void assinarDocumento (String nomeDocumento) {
         System.out.println ("O Gerente " + this.nome + " assinou o documento " + nomeDocumento);
     }
+
+    public void pagarBonusPLR(){
+        System.out.println("💰 BÔNUS VIP: O Gerente " + this.nome + " recebeu R$ 2000.00 de PLR!");
+    }
+
 }
