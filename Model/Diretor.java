@@ -6,8 +6,8 @@ import ProjetoFixo.Model.Interfaces.AssinaturaEletronica;
 public class Diretor extends Funcionario implements AcessoSistema {
 
     public Diretor (String nome, String cpf, double salario, TipoContrato TipoContrato, String senha) {
-        super (nome, cpf, salario, TipoContrato);
-        this.senha = senha;
+        super (nome, cpf, salario, TipoContrato);;
+        this.setSenha (senha);
 
     }
 
@@ -20,7 +20,7 @@ public class Diretor extends Funcionario implements AcessoSistema {
 
     @Override
     public boolean login (String palavraPasse) {
-        if (this.senha.equals (palavraPasse)){
+        if (this.getSenha ().equals (palavraPasse)){
             System.out.println ("Acesso Permitido");
             return true;
         }

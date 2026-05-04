@@ -3,9 +3,9 @@ package ProjetoFixo.Model;
 import ProjetoFixo.Model.Interfaces.AcessoSistema;
 
 public abstract class Funcionario extends Pessoa implements AcessoSistema {
-    protected String senha;
-    protected double salario;
-    protected TipoContrato TipoContrato;
+    private String senha;
+    private double salario;
+    private TipoContrato TipoContrato;
 
     public abstract void imprimirCracha();
 
@@ -31,6 +31,28 @@ public abstract class Funcionario extends Pessoa implements AcessoSistema {
         System.out.println ("Sálario Líquido: R$:" + this.TipoContrato.calcularSalarioLiquido (salario));
     }
 
+    public TipoContrato getTipoContrato () {
+        return TipoContrato;
+    }
+
+    public void setTipoContrato (TipoContrato tipoContrato) {
+        TipoContrato = tipoContrato;
+    }
+    public double getSalario () {
+        return salario;
+    }
+
+    public void setSalario (double salario) {
+        this.salario = salario;
+    }
+
+    public String getSenha () {
+        return senha;
+    }
+
+    public void setSenha (String senha) {
+        this.senha = senha;
+    }
     @Override
     public boolean login (String palavraPasse) {
         if (this.senha.equals (palavraPasse)){

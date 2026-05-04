@@ -6,7 +6,7 @@ public class RelatorioPagamento {
         System.out.println ("----- GERANDO RELATÓRIO DE PAGAMENTO -----");
         funcionario.imprime ();
 
-        double salarioLiquido = funcionario.TipoContrato.calcularSalarioLiquido (funcionario.salario);
+        double salarioLiquido = funcionario.getTipoContrato ().calcularSalarioLiquido (funcionario.getSalario ());
         System.out.println ("Valor a transferir : R$ "+ salarioLiquido);
 
         if(funcionario instanceof Gerente g){

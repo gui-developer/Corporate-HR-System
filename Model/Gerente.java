@@ -11,7 +11,7 @@ public class Gerente extends Funcionario implements AcessoSistema, AssinaturaEle
     public Gerente (String nome, String cpf, double salario, String departamento, TipoContrato TipoContrato, String senha) {
         super (nome, cpf, salario, TipoContrato);
         this.departamento = departamento;
-        this.TipoContrato = TipoContrato;
+        this.setTipoContrato(TipoContrato);
         this.senha = senha;
     }
 

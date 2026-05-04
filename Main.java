@@ -22,7 +22,6 @@ public class Main {
         //listaDaEmpresa.add (dev);
         //listaDaEmpresa.add (diretor);
 
-
         System.out.println ("Iniciando pagamento geral");
         for (Funcionario funcionario : listaDaEmpresa){
             maquinaDeRelatorio.gerarRelatorio (funcionario);
@@ -52,5 +51,4 @@ public class Main {
         System.out.println ("O sistema não crashou");
 
     }
-
 }
