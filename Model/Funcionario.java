@@ -1,5 +1,6 @@
 package ProjetoFixo.Model;
 
+import ProjetoFixo.Model.Exceptions.SalarioInvalidoException;
 import ProjetoFixo.Model.Interfaces.AcessoSistema;
 
 public abstract class Funcionario extends Pessoa implements AcessoSistema {
@@ -11,24 +12,31 @@ public abstract class Funcionario extends Pessoa implements AcessoSistema {
 
     //Construtor Funcionário
     public Funcionario (String nome, String cpf, double salario, TipoContrato TipoContrato) {
-       if (salario <0){
-           throw new IllegalArgumentException ("O salário não pode ser negativo!");
-       }
-
      super (nome, cpf);
-     this.salario = salario;
+     this.setSalario (salario);
      this.TipoContrato = TipoContrato;
     }
 
-    public final void baterPonto(){
-        System.out.println (this.nome + " registrou o ponto no sistema.");
+    public void setSalario(double novoSalario){
+        if (novoSalario < 0){
+            throw new SalarioInvalidoException ("Erro no RH: O salário não pode ser zero e nem negativo!");
+        }
+        this.salario = novoSalario;
     }
+
+
+    public final void baterPonto(){
+        System.out.println (this.getNome () + " registrou o ponto no sistema.");
+    }
+
+    public abstract double calcularBonus();
+
 
     public void imprime(){
         super.imprime ();
-        System.out.println ("Salario: R$ "+this.salario);
+        System.out.println ("Salário: R$ "+this.salario);
         System.out.println ("ID do contrato:" + this.TipoContrato.getId() + " " + this.TipoContrato.getNomeApresentacao ());
-        System.out.println ("Sálario Líquido: R$:" + this.TipoContrato.calcularSalarioLiquido (salario));
+        System.out.println ("Salário Líquido: R$:" + this.TipoContrato.calcularSalarioLiquido (salario));
     }
 
     public TipoContrato getTipoContrato () {
@@ -42,9 +50,6 @@ public abstract class Funcionario extends Pessoa implements AcessoSistema {
         return salario;
     }
 
-    public void setSalario (double salario) {
-        this.salario = salario;
-    }
 
     public String getSenha () {
         return senha;

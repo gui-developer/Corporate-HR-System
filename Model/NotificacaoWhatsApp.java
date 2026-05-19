@@ -6,6 +6,6 @@ public class NotificacaoWhatsApp implements ServicoNotificacao {
 
     @Override
     public void enviarComprovante (Funcionario funcionario) {
-        System.out.println("📱 WHATSAPP ENVIADO: Ping! " + funcionario.nome+ ", o seu salário caiu na conta!");
+        System.out.println("📱 WHATSAPP ENVIADO: Ping! " + funcionario.getNome ()+ ", o seu salário caiu na conta!");
     }
 }

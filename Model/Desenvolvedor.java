@@ -21,9 +21,14 @@ public class Desenvolvedor extends Funcionario {
     public void imprimirCracha () {
         System.out.println ("===========");
         System.out.println ("CRACHÁ DE ACESSO");
-        System.out.println ("Nome:"+ this.nome);
+        System.out.println ("Nome:"+ this.getNome ());
         System.out.println ("CARGO:"+this.stack);
         System.out.println ("Linguagem Principal: "+this.linguagemPrincipal);
         System.out.println ("===========");
   }
+
+    @Override
+    public double calcularBonus () {
+        return this.getSalario ()*0.10;
+    }
 }

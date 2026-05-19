@@ -20,9 +20,15 @@ public class Gerente extends Funcionario implements AcessoSistema, AssinaturaEle
     public void imprimirCracha () {
         System.out.println ("===========");
         System.out.println ("CRACHÁ DE ACESSO");
-        System.out.println ("Nome:"+ this.nome);
+        System.out.println ("Nome:"+ this.getNome ());
         System.out.println ("CARGO: GERENTE DE "+ this.departamento);
+        System.out.println ("Bonus teste: " + this.calcularBonus ());
         System.out.println ("===========");
+    }
+
+    @Override
+    public double calcularBonus () {
+        return this.getSalario ()*0.10;
     }
 
     @Override
@@ -44,11 +50,11 @@ public class Gerente extends Funcionario implements AcessoSistema, AssinaturaEle
 
     @Override
     public void assinarDocumento (String nomeDocumento) {
-        System.out.println ("O Gerente " + this.nome + " assinou o documento " + nomeDocumento);
+        System.out.println ("O Gerente " + this.getNome () + " assinou o documento " + nomeDocumento);
     }
 
     public void pagarBonusPLR(){
-        System.out.println("💰 BÔNUS VIP: O Gerente " + this.nome + " recebeu R$ 2000.00 de PLR!");
+        System.out.println("💰 BÔNUS VIP: O Gerente " + this.getNome ()+ " recebeu R$ 2000.00 de PLR!");
     }
 
 }

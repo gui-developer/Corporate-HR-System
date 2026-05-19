@@ -13,8 +13,13 @@ public class Diretor extends Funcionario implements AcessoSistema {
 
     @Override
     public void imprimirCracha () {
-        System.out.println ("Crachá do Diretor: " + this.nome);
+        System.out.println ("Crachá do Diretor: " + this.getNome ());
         System.out.println ("Nível de acesso: Maximo");
+    }
+
+    @Override
+    public double calcularBonus () {
+        return 0;
     }
 
 

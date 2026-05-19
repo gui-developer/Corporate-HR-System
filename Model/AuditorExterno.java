@@ -23,6 +23,6 @@ public class AuditorExterno extends Pessoa implements AcessoSistema, AssinaturaE
 
     @Override
     public void assinarDocumento (String nomeDocumento) {
-        System.out.println ("O Auditor Externo " + this.nome + " assinou o documento " + nomeDocumento);
+        System.out.println ("O Auditor Externo " + this.getNome () + " assinou o documento " + nomeDocumento);
     }
 }
