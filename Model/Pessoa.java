@@ -1,24 +1,32 @@
 package ProjetoFixo.Model;
 
+import ProjetoFixo.Model.Exceptions.CpfInvalidoException;
+
 public abstract class Pessoa {
     private String nome;
     private String cpf;
 
     public Pessoa (String nome, String cpf) {
         this.nome = nome;
-        this.cpf = cpf;
+        this.setCpf (cpf);
 
         if (  nome == null || nome.isBlank()){
             throw new IllegalArgumentException ("O nome não pode ser vazio!");
         }
     }
 
+
     public String getCpf () {
         return cpf;
     }
 
-    public void setCpf (String cpf) {
-        this.cpf = cpf;
+    public void setCpf (String novoCpf) {
+        String cpfLimpo = novoCpf.replace (".","").replace ("-","");
+        if (cpfLimpo.length ()!=11){
+            throw new CpfInvalidoException ("CPF invalido!");
+        }
+        this.cpf = novoCpf;
+
     }
 
     public String getNome () {
